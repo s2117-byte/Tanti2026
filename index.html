@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro 2026 ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5b3a55;--pink:#ff8fb1;--deep:#d9567f;--cream:#fff6ee}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;display:grid;place-items:center;padding:16px;font-family:'Press Start 2P','Courier New',monospace;color:var(--ink);
+  background:conic-gradient(#fde3ec 25%,#fbd3e1 0 50%,#fde3ec 0 75%,#fbd3e1 0) 0 0/24px 24px}
+#stage{width:min(100%,960px)}
+
+/* Marco pixelado */
+.panel{background:var(--cream);box-shadow:0 -6px 0 0 var(--ink),0 6px 0 0 var(--ink),-6px 0 0 0 var(--ink),6px 0 0 0 var(--ink),0 14px 0 0 rgba(91,58,85,.18)}
+
+/* Inicio */
+#start{position:relative;overflow:hidden;max-width:520px;margin:0 auto;padding:30px 24px;display:flex;flex-direction:column;gap:16px;text-align:center}
+h1{font-size:clamp(18px,4.6vw,28px);line-height:1.5;color:var(--deep);text-shadow:3px 3px 0 #ffd3e1}
+.beat{display:inline-block;animation:beat 1s steps(2) infinite}
+.sub{font-size:10px;line-height:1.8}
+.btn{font:inherit;font-size:11px;padding:12px 16px;border:0;cursor:pointer;color:#fff;background:var(--deep);position:relative;
+  box-shadow:0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),inset 0 -4px 0 0 #b13f66}
+.btn:hover,.btn:focus-visible{background:#ec6a93;outline:none}
+.btn:active{transform:translateY(2px)}
+.floaty span{position:absolute;bottom:-20px;font-size:16px;color:var(--pink);opacity:.6;animation:rise 7s linear infinite}
+.floaty span:nth-child(1){left:6%}.floaty span:nth-child(2){left:20%;animation-delay:1.5s;color:#ffb347}
+.floaty span:nth-child(3){left:38%;animation-delay:3s}.floaty span:nth-child(4){left:55%;animation-delay:.8s;color:#ffd84d}
+.floaty span:nth-child(5){left:70%;animation-delay:4s}.floaty span:nth-child(6){left:84%;animation-delay:2.2s;color:#8ed6a4}
+.floaty span:nth-child(7){left:93%;animation-delay:5s}
+
+#cvStart{width:100%;aspect-ratio:320/110;image-rendering:pixelated;border:4px solid var(--ink)}
+#couple{font-size:12px;color:var(--deep);line-height:1.8}
+.btn.big{font-size:15px;padding:18px 26px;align-self:center;animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+/* Juego */
+.view{position:relative;overflow:hidden;line-height:0}
+canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation}
+#chapter{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.7;padding:20px;
+  font-size:clamp(12px,3vw,22px);color:#fff;text-shadow:3px 3px 0 var(--ink);opacity:0;transition:opacity .7s;pointer-events:none}
+#chapter.show{opacity:1}
+#fade{position:absolute;inset:0;background:#ffd9e6;opacity:0;pointer-events:none;transition:opacity .8s}
+#fade.on{opacity:1}
+#dialog{margin-top:22px;padding:16px 18px;min-height:128px;display:flex;flex-direction:column;gap:10px;cursor:pointer;position:relative}
+#who{font-size:10px;color:var(--deep);min-height:12px}
+#say{font-size:clamp(9px,2.1vw,12px);line-height:1.9;padding-right:6px}
+#next{align-self:flex-end;margin-top:auto;animation:nudge .8s steps(2) infinite}
+
+/* Carta */
+#letter{position:absolute;inset:0;display:grid;place-items:center;padding:3%;background:rgba(43,47,107,.55);line-height:1.8;overflow:auto}
+.paper{background:#fffaf0;color:var(--ink);padding:clamp(14px,3vw,28px);max-width:560px;display:flex;flex-direction:column;gap:12px;
+  font-size:clamp(8px,1.8vw,11px);text-align:center;border:4px solid var(--ink);animation:open 1s steps(8) both}
+.paper h2{font-size:clamp(11px,2.4vw,15px);color:var(--deep)}
+.paper>*{opacity:0;animation:fadein 1s forwards}
+.paper>:nth-child(1){animation-delay:.9s}.paper>:nth-child(2){animation-delay:2.2s}
+.paper>:nth-child(3){animation-delay:4s}.paper>:nth-child(4){animation-delay:6s}.paper>:nth-child(5){animation-delay:7s}
+.quote{color:var(--deep)}
+.paper .btn{align-self:center;margin-top:6px}
+
+@keyframes beat{50%{transform:scale(1.25)}}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-560px)}}
+@keyframes nudge{50%{transform:translateX(4px)}}
+@keyframes open{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+    <button id="mute" class="btn" style="position:fixed;top:12px;right:12px;z-index:5">🔊</button>
+
+  <!-- Pantalla de inicio -->
+  <section id="start" class="panel">
+    <div class="floaty" aria-hidden="true"><span>❤</span><span>✿</span><span>❤</span><span>★</span><span>❤</span><span>✿</span><span>❤</span></div>
+    <canvas id="cvStart" width="320" height="110" aria-hidden="true"></canvas>
+    <h1>Nuestro 2026 <span class="beat">❤️</span></h1>
+    <p class="sub" id="couple"></p>
+    <p class="sub">Un pequeño juego sobre un gran amor y un poquito de todo</p>
+    <button id="play" class="btn big">❤ Empezar ❤</button>
+  </section>
+
+  <!-- Juego -->
+  <section id="gameScreen" hidden>
+    <div class="view panel">
+      <canvas id="cv" width="320" height="180" aria-label="Escena del juego"></canvas>
+      <div id="chapter"></div>
+      <div id="fade"></div>
+      <div id="letter" hidden>
+        <div class="paper">
+          <h2 id="lTo"></h2>
+          <p id="lMsg"></p>
+          <p id="lQuote" class="quote"></p>
+          <p id="lSign"></p>
+          <button id="again" class="btn">↺ Volver a empezar</button>
+        </div>
+      </div>
+    </div>
+    <div id="dialog" class="panel" title="Toca para avanzar">
+      <b id="who"></b>
+      <p id="say"></p>
+      <button id="next" class="btn" hidden>Continuar ▶</button>
+    </div>
+  </section>
+
+</main>
+<audio id="music" src="Dominic-Fike-white-keys-_Instrumental_.mp3" loop preload="auto"></audio>
+<script>
+/* Nuestra historia ❤️ — pixel art 16 bits dibujado en canvas (320x180) */
+
+/* ====== EDITA AQUÍ ====== */
+const NOMBRE_EL = 'Santi';
+const NOMBRE_ELLA = 'Tali';
+const DEDICATORIA = 'Gracias por ser mi lugar favorito en el mundo.';
+/* ========================= */
+
+const W = 320, H = 180;
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx1 = cv.getContext('2d'); let ctx = ctx1;
+ctx.imageSmoothingEnabled = false;
+
+let names = { a: NOMBRE_EL, b: NOMBRE_ELLA }, dedic = DEDICATORIA;
+let sc = 0, t = 0, last = 0, running = false, parts = [], letterOpen = false;
+let li = 0, typed = 0, wait = 0, delay = 0, text = '', hr = 0;
+const jmp = { a: 0, b: 0 }, pos = { a: 100, b: 200 };
+
+/* ---------- Utilidades de dibujo ---------- */
+const rect = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+const rnd = i => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); };
+const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; };
+const sky = (top, bot, h = 120) => { for (let i = 0; i < 12; i++) rect(0, i * h / 12, W, Math.ceil(h / 12) + 1, mix(top, bot, i / 11)); };
+const hills = (c, base, amp, sp, off = 0) => { for (let x = 0; x < W; x += 2) { const y = base + Math.sin((x + off) * sp) * amp; rect(x, y, 2, H - y, c); } };
+const disc = (cx, cy, r, c) => { for (let dy = -r; dy <= r; dy++) { const dx = Math.floor(Math.sqrt(r * r - dy * dy)); rect(cx - dx, cy + dy, dx * 2 + 1, 1, c); } };
+const cloud = (x, y, c = '#fff') => { rect(x + 5, y, 14, 4, c); rect(x, y + 3, 28, 5, c); rect(x + 9, y - 3, 8, 4, c); };
+const tree = (x, y, c = '#8fd19e') => { rect(x - 1, y, 4, 12, '#a97c5a'); rect(x - 7, y - 8, 15, 10, c); rect(x - 4, y - 13, 9, 6, c); };
+const ground = (c, c2, y = 150) => { rect(0, y, W, H - y, c); rect(0, y + 6, W, 14, c2); };
+const HEART = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
+const bmp = (m, x, y, c, s = 1) => m.forEach((r, j) => [...r].forEach((p, i) => p === '1' && rect(x + i * s, y + j * s, s, s, c)));
+const flower = (x, y, c) => { rect(x + 2, y + 5, 1, 6, '#6fbf7a'); rect(x + 3, y + 8, 2, 1, '#6fbf7a'); rect(x + 1, y, 3, 1, c); rect(x, y + 1, 5, 3, c); rect(x + 1, y + 4, 3, 1, c); rect(x + 2, y + 2, 1, 1, '#ffd84d'); };
+const star = (x, y, c = '#fff8c8') => { rect(x, y, 1, 1, c); if (Math.sin(t * 3 + x) > .5) { rect(x - 1, y, 3, 1, c); rect(x, y - 1, 1, 3, c); } };
+
+/* ---------- Personajes ---------- */
+function person(x, y, o) {
+  const g = o.kind === 'b', f = o.face || 1, w = o.walk, s = Math.floor(t * 8) % 2;
+  const sk = '#d9a273', hair = g ? '#1f1a1a' : '#3b2a24', cl = g ? '#ff9ec0' : '#8ec5f0', pn = '#6f8fd0';
+  const yy = y - (o.jump || 0) - (w && s ? 1 : 0), smile = o.smile !== false;
+  rect(x - 7, y, 14, 2, 'rgba(60,40,80,.18)');
+  const l = w && s ? 1 : 0, r = w && !s ? 1 : 0;
+  rect(x - 4, yy - 5, 3, 5 - l, g ? sk : pn); rect(x + 1, yy - 5, 3, 5 - r, g ? sk : pn);
+  if (g) { rect(x - 5, yy - 13, 10, 5, cl); rect(x - 6, yy - 8, 12, 4, cl); rect(x - 6, yy - 5, 12, 1, '#ff7aa8'); }
+  else rect(x - 5, yy - 13, 10, 8, cl);
+  const up = f > 0 ? 5 : -7, dn = f > 0 ? -7 : 5;
+  if (o.arm) { rect(x + up, yy - 18, 2, 7, cl); rect(x + up, yy - 20, 2, 2, sk); }
+  else { rect(x + up, yy - 12, 2, 6, cl); rect(x + up, yy - 6, 2, 2, sk); }
+  rect(x + dn, yy - 12, 2, 6, cl); rect(x + dn, yy - 6, 2, 2, sk);
+  rect(x - 5, yy - 22, 10, 9, sk);
+  if (g) { rect(x - 6, yy - 22, 2, 10, hair); rect(x + 4, yy - 22, 2, 10, hair); rect(x - 6, yy - 25, 12, 4, hair); rect(f > 0 ? x - 8 : x + 5, yy - 24, 3, 3, '#ff6f9c'); }
+  else { rect(x - 6, yy - 25, 12, 4, hair); rect(x - 6, yy - 22, 2, 3, hair); rect(x + 4, yy - 22, 2, 3, hair); rect(x - 1, yy - 27, 3, 2, hair); }
+  const blink = (t % 3.2) < .12 || o.close;
+  rect(x - 3 + f, yy - 18, 1, blink ? 1 : 2, '#3b2a3a'); rect(x + 2 + f, yy - 18, 1, blink ? 1 : 2, '#3b2a3a');
+  rect(x - 4 + f, yy - 16, 2, 1, '#e0707a'); rect(x + 3 + f, yy - 16, 2, 1, '#e0707a');
+  if (smile) rect(x - 1 + f, yy - 15, 3, 1, '#c0505f'); else { rect(x - 1 + f, yy - 14, 3, 1, '#c0505f'); rect(x - 3 + f, yy - 19, 2, 1, '#3b2a3a'); }
+}
+const J = k => jmp[k] > 0 ? Math.sin((1 - jmp[k] / .5) * Math.PI) * 9 : 0;
+const P = (k, x, o = {}) => { pos[k] = x; person(x, 158, Object.assign({ kind: k, jump: J(k), face: k === 'a' ? 1 : -1 }, o)); };
+const hug = (ax, bx) => { rect(ax + 2, 146, bx - ax + 6, 2, '#8ec5f0'); rect(ax - 4, 148, bx - ax + 4, 2, '#ff9ec0'); };
+const talk = (x, on) => { if (on) for (let i = 0; i < 3; i++) if (Math.floor(t * 4) % 4 > i) rect(x - 4 + i * 4, 126, 2, 2, '#8a6a8a'); };
+
+/* ---------- Escenas ---------- */
+const S = [
+    { title: 'Capítulo 1\nTe conocí', hr: () => t > 12 ? 1 : 0,
+    lines: [['n', 'Siempre fuimos vecinos. Nos veíamos de lejos, pero casi nunca hablábamos.'], ['n', 'Pasaron los años… y un día, entre videos de TikTok, apareció ella.'], ['a', 'Hola, {B}… creo que te conozco de toda la vida. Eres mi vecina.'], ['b', 'Jaja, {A}. Qué raro que apenas ahora nos pongamos a hablar.'], ['a', 'Mejor tarde que nunca.']],
+    draw() {
+      sky('#bfe6ff', '#fff0d6'); disc(270, 34, 12, '#fff3b0'); cloud((20 + t * 3) % 380 - 40, 22); cloud((190 + t * 2) % 380 - 40, 42);
+      hills('#c7ecbc', 108, 7, .03); hills('#a9dda3', 124, 5, .05, 40); ground('#9bd68f', '#8ccb84'); rect(0, 156, W, 12, '#f6e2b8');
+      const house = (x, c) => { rect(x - 22, 112, 44, 40, c); rect(x - 26, 106, 52, 8, '#c9695a'); rect(x - 18, 99, 36, 8, '#c9695a'); rect(x - 4, 134, 8, 18, '#8a5a3e'); rect(x - 17, 120, 9, 8, '#fff6c8'); rect(x + 8, 120, 9, 8, '#fff6c8'); };
+      house(50, '#e6d3b0'); house(270, '#ffffff');
+      [100, 215].forEach((x, i) => flower(x, 140, ['#ffb3c8', '#ffd27f'][i]));
+      const k = Math.min(Math.max((t - 12) / 3, 0), 1), met = k >= 1, wv = met && Math.floor(t * 4) % 2;
+      const ax = 95 + k * 45, bx = 225 - k * 45;
+      P('a', ax, { walk: k > 0 && !met, arm: wv }); P('b', bx, { walk: k > 0 && !met, arm: wv });
+      if (t > 6 && t < 12) {
+        const px = ax - 3, py = 116 - Math.abs(Math.sin(t * 3)) * 2;
+        rect(px, py, 7, 11, '#3b2a3a'); rect(px + 1, py + 1, 5, 8, '#ff7aa8'); bmp(HEART, px, py - 9, '#ff7aa2');
+      }
+    } },
+    { title: 'Capítulo 2\nMe empezaste a gustar', hr: () => t > 14 ? 1.5 : .3,
+    lines: [['n', '2024. Empezamos a hablar, pero muy poquito.'], ['b', 'Jeje… perdón, {A}. Soy un poco penosa.'], ['a', 'Tranquila, {B}. No hay prisa. Aquí estoy.'], ['n', 'Él prefirió ir con calma, respetando su espacio y su momento.'], ['a', 'Las cosas bonitas llegan solas.'], ['b', 'Y poco a poco, hablar contigo se volvió lo mejor de mi día.']],
+    draw() {
+      sky('#ffc9d9', '#ffe9c9'); disc(160, 100, 26, '#fff0b8'); disc(160, 100, 18, '#ffe08a'); cloud((t * 4) % 380 - 40, 25, '#fff3f6');
+      hills('#d9c6e8', 112, 8, .025); hills('#bfdca7', 126, 5, .04, 20); ground('#a8d98f', '#98cc84');
+      rect(30, 96, 3, 58, '#8a7a9a'); rect(26, 90, 11, 7, '#ffe9a0'); rect(290, 96, 3, 58, '#8a7a9a'); rect(286, 90, 11, 7, '#ffe9a0');
+      const k = Math.min(Math.max((t - 14) / 3, 0), 1), shy = t < 14;
+      const ax = 90 + k * 45, bx = 230 - k * 45;
+      P('a', ax, { walk: k > 0 && k < 1 }); P('b', bx, { walk: k > 0 && k < 1, face: shy ? 1 : -1 });
+      if (shy) {
+        const c = (t % 4) / 3.2, dir = Math.floor(t / 4) % 2 === 0;
+        if (c < 1) {
+          const x = dir ? ax + 12 + c * (bx - ax - 24) : bx - 12 - c * (bx - ax - 24), y = 122 - Math.sin(c * Math.PI) * 8;
+          rect(x - 4, y - 3, 9, 7, '#fff'); rect(x - 2, y - 1, 1, 1, '#8a6a8a'); rect(x, y - 1, 1, 1, '#8a6a8a'); rect(x + 2, y - 1, 1, 1, '#8a6a8a');
+        }
+      }
+    } },
+      { title: 'Capítulo 3\nMe enamoré de ti', hr: () => t > 24 ? 2.5 : .3,
+    lines: [['n', '2025. Empezamos a hablar mucho más. Yo seguía en Aracataca, terminando el colegio, y ella ya estaba en la universidad.'], ['b', 'Gracias por escucharme, {A}. Contigo puedo decir lo que siento.'], ['a', 'Siempre, {B}. Y tú también me escuchas a mí.'], ['n', '2026. Ella en Barranquilla, yo en Santa Marta. La universidad nos separaba, y éramos como novios… pero sin el título.'], ['n', 'Y cada vacación, el reencuentro era lo mejor del año.'], ['a', '{B}, esta flor es para ti. Como tú, hace florecer mi día.'], ['b', 'Es hermosa… y mi corazón late muy fuerte.']],
+    draw() {
+      const palm = (x, y) => { rect(x, y, 3, 38, '#a97c5a'); rect(x - 9, y - 2, 9, 3, '#4fa86a'); rect(x + 3, y - 2, 9, 3, '#4fa86a'); rect(x - 5, y - 6, 8, 3, '#4fa86a'); rect(x + 1, y - 6, 8, 3, '#4fa86a'); };
+      const house = (x, c) => { rect(x - 22, 112, 44, 40, c); rect(x - 26, 106, 52, 8, '#c9695a'); rect(x - 18, 99, 36, 8, '#c9695a'); rect(x - 4, 134, 8, 18, '#8a5a3e'); rect(x - 17, 120, 9, 8, '#fff6c8'); rect(x + 8, 120, 9, 8, '#fff6c8'); };
+      const fade = Math.min(Math.max((t - 19) / 1.5, 0), 1);
+      const k = Math.min(Math.max((t - 20) / 3.5, 0), 1), fk = Math.min(Math.max((t - 25) / 2.5, 0), 1);
+      const ax = 60 + k * 78, bx = 260 - k * 78;
+
+      /* Distancia: de noche, el pueblo / Santa Marta (izq) y Barranquilla (der) */
+      if (fade < 1) {
+        sky('#1f2457', '#5b4f9a', 150);
+        for (let i = 0; i < 40; i++) star(Math.floor(rnd(i) * W), Math.floor(rnd(i + 99) * 100));
+        disc(110, 30, 10, '#fff4c9');
+        rect(0, 110, 156, 40, '#2c4f8c'); rect(0, 110, 156, 3, '#4d78b8');
+        for (let i = 0; i < 6; i++) rect(10 + i * 24 + Math.sin(t * 2 + i) * 3, 120 + (i % 3) * 8, 10, 1, '#7fa3d8');
+        rect(0, 150, 156, 30, '#c9b48a'); palm(25, 112); palm(130, 114);
+        rect(164, 150, 156, 30, '#3a3a5a');
+        [[170, 70, 26], [198, 90, 22], [222, 60, 28], [252, 84, 24], [278, 72, 30]].forEach(([x, y, w], bi) => {
+          rect(x, y, w, 150 - y, '#3b3f6e');
+          for (let wy = y + 6; wy < 144; wy += 10) for (let wx = x + 4; wx < x + w - 4; wx += 8) if (rnd(bi * 50 + wy + wx) > .35) rect(wx, wy, 3, 4, '#ffe9a0');
+        });
+        rect(156, 0, 8, 180, '#1f2457');
+        ctx.font = '6px "Press Start 2P", monospace'; ctx.fillStyle = '#fff';
+        ctx.fillText(li >= 3 ? 'SANTA MARTA' : 'ARACATACA', 8, 12); ctx.fillText('BARRANQUILLA', 200, 12);
+        if (k === 0) for (let i = 0; i < 4; i++) {
+          const p = (t * .35 + i / 4) % 1, dir = i % 2 ? p : 1 - p;
+          bmp(HEART, Math.round(72 + dir * 176), Math.round(96 - Math.sin(p * Math.PI) * 26), ['#ff7aa2', '#ff9fbe', '#f25f8c', '#ffb3c8'][i]);
+        }
+      }
+
+      /* Vacaciones: el pueblo, como en el capítulo 1 */
+      if (fade > 0) {
+        ctx.globalAlpha = fade;
+        sky('#bfe6ff', '#fff0d6'); disc(270, 34, 12, '#fff3b0'); cloud((20 + t * 3) % 380 - 40, 22); cloud((190 + t * 2) % 380 - 40, 42);
+        hills('#c7ecbc', 108, 7, .03); hills('#a9dda3', 124, 5, .05, 40); ground('#9bd68f', '#8ccb84'); rect(0, 156, W, 12, '#f6e2b8');
+        house(50, '#e6d3b0'); house(270, '#ffffff');
+        [100, 215].forEach((x, i) => flower(x, 140, ['#ffb3c8', '#ffd27f'][i]));
+        ctx.globalAlpha = 1;
+      }
+
+      /* Personajes */
+      const who = Math.floor(t / 2.5) % 2, talking = t < 19 && k === 0;
+      const bob = n => talking && who === (n === 'a' ? 0 : 1) ? Math.abs(Math.sin(t * 8)) * 1.5 : 0;
+      const walking = k > 0 && k < 1;
+      P('a', ax, { walk: walking, arm: k === 0 || (k >= 1 && t > 24 && fk < 1), jump: J('a') + bob('a') });
+      P('b', bx, { walk: walking, arm: k === 0, jump: J('b') + bob('b') + (fk >= 1 ? Math.abs(Math.sin(t * 5)) * 2 : 0) });
+      if (talking) talk(who ? bx : ax, true);
+      if (k === 0 && t < 19.5) { /* celulares */
+        rect(ax + 4, 133, 5, 7, '#3b2a3a'); rect(ax + 5, 134, 3, 5, '#9ad8f0');
+        rect(bx - 8, 133, 5, 7, '#3b2a3a'); rect(bx - 7, 134, 3, 5, '#9ad8f0');
+      }
+      if (t > 24) flower(fk >= 1 ? 177 : 146 + fk * 30, fk >= 1 ? 138 : 132 - Math.sin(fk * Math.PI) * 6, '#ff6f9c');
+    } },
+    { title: 'Capítulo 4\nJuntos', hr: () => li >= 5 ? 2.5 : .4,
+    lines: [['n', 'Una tarde, en casa de {B}, {A} llevaba algo guardado para ella.'], ['a', '{B}, tengo algo para ti.'], ['n', 'Le entregó una pulsera de oro y una carta.'], ['a', 'En esta carta te prometo hacerte la niña más feliz del mundo, a pesar de las dificultades.'], ['a', '{B}, ¿quieres ser mi novia?'], ['b', 'No...  Mentira sí {A}, mil veces sí.'], ['n', 'Y así, por fin, el título llegó. Desde ese día, juntos.']],
+    draw() {
+      const house = (x, c) => { rect(x - 22, 112, 44, 40, c); rect(x - 26, 106, 52, 8, '#c9695a'); rect(x - 18, 99, 36, 8, '#c9695a'); rect(x - 4, 134, 8, 18, '#8a5a3e'); rect(x - 17, 120, 9, 8, '#fff6c8'); rect(x + 8, 120, 9, 8, '#fff6c8'); };
+      sky('#ffc9a8', '#ffe9c9'); disc(60, 40, 14, '#fff0b8'); cloud((20 + t * 3) % 380 - 40, 22, '#fff3f6'); cloud((200 + t * 2) % 380 - 40, 44, '#fff3f6');
+      hills('#d9c6e8', 108, 7, .03); hills('#bfdca7', 124, 5, .05, 40); ground('#a8d98f', '#98cc84'); rect(0, 156, W, 12, '#f6e2b8');
+      house(250, '#ffffff');
+      [40, 90, 130, 300].forEach((x, i) => flower(x, 140, ['#ffb3c8', '#ffd27f', '#fff', '#c9a8ff'][i]));
+
+      const sp = S[sc].lines[li] ? S[sc].lines[li][0] : 'n', hugging = li >= 5;
+      const ax = hugging ? 196 : 170, bx = hugging ? 210 : 214;
+      const bob = n => (sp === n ? Math.abs(Math.sin(t * 8)) * 1.5 : 0);
+      P('a', ax, { arm: li === 2, close: hugging, jump: J('a') + bob('a') });
+      P('b', bx, { close: hugging, jump: J('b') + bob('b') });
+      if (hugging) hug(ax, bx); else if (sp !== 'n') talk(sp === 'a' ? ax : bx, true);
+
+      if (li === 2) { /* él ofrece el regalo */
+        rect(ax + 8, 134, 5, 5, '#ffd84d'); rect(ax + 9, 135, 3, 3, '#a8d98f'); star(ax + 14, 131, '#fff8c8');
+        rect(ax + 14, 137, 9, 6, '#fff'); rect(ax + 14, 137, 9, 1, '#e8d8d8'); bmp(['11', '11'], ax + 17, 139, '#ff7aa2');
+      }
+      if (li >= 3 && li < 5) { /* ella ya tiene la pulsera y la carta */
+        rect(bx - 8, 150, 4, 2, '#ffd84d'); star(bx - 9, 147, '#fff8c8');
+        rect(bx - 15, 140, 9, 6, '#fff'); rect(bx - 15, 140, 9, 1, '#e8d8d8'); rect(bx - 12, 142, 3, 2, '#ff7aa2');
+      }
+      if (hugging) { rect(bx - 8, 150, 4, 2, '#ffd84d'); star(bx - 9, 147, '#fff8c8'); }
+    } },
+    { title: 'Capítulo 5\nA pesar de todo', hr: () => t > 10.5 ? 1.5 : 0,
+    lines: [['n', 'Como toda historia, tuvo días grises: la distancia y los cansancios.'], ['a', 'Aunque el camino se complique, no voy a soltarte.'], ['b', 'Juntos somos más fuertes que cualquier tormenta.'], ['n', 'Y después de cada lluvia, siempre volvimos a encontrarnos.']],
+    draw() {
+      const rain = t < 8 ? 1 : Math.max(0, 1 - (t - 8) / 2), clear = Math.min(Math.max((t - 8) / 3, 0), 1);
+      sky(mix('#aab6d4', '#bfe6ff', clear), mix('#d9deec', '#fff0d6', clear)); [20, 110, 200, 280].forEach((x, i) => cloud(x + Math.sin(t + i) * 4, 14 + i % 2 * 12, mix('#8f9bbd', '#fff', clear)));
+      if (t > 9) { ctx.globalAlpha = Math.min((t - 9) / 2, 1); ['#ffadad', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#d4b0ff'].forEach((c, i) => { for (let a = 0; a <= Math.PI; a += .012) rect(160 + Math.cos(a) * (100 - i * 4), 134 - Math.sin(a) * (80 - i * 3), 3, 3, c); }); ctx.globalAlpha = 1; }
+      hills(mix('#9fb4b8', '#c7ecbc', clear), 116, 6, .03); ground(mix('#93b5a2', '#a6dc94', clear), mix('#86a896', '#96d084', clear)); rect(0, 156, W, 12, mix('#c9bfae', '#f6e2b8', clear));
+      [60, 240].forEach(x => rect(x, 160, 22, 3, 'rgba(120,150,200,.5)'));
+      if (t < 9) { ctx.globalAlpha = t < 8 ? 1 : 1 - (t - 8); const sh = t > 5 && t < 8 ? Math.sin(t * 30) : 0; rect(144 + sh, 146, 18, 14, '#9a9aaa'); rect(148 + sh, 141, 10, 6, '#9a9aaa'); rect(164, 150, 14, 10, '#8a8a9a'); rect(150, 150, 3, 2, '#b8b8c6'); ctx.globalAlpha = 1; }
+      const ax = t < 4 ? 40 + t * 17.5 : t < 8 ? 110 : Math.min(110 + (t - 8) * 17.2, 153), bx = t < 4 ? 280 - t * 17.5 : t < 8 ? 210 : Math.max(210 - (t - 8) * 17.2, 167);
+      const hg = t >= 10.5, sad = t < 8, tj = t > 5 && t < 8 && Math.sin(t * 6) > .85 ? 3 : 0;
+      P('a', ax, { walk: t < 4 || (t > 8 && !hg), smile: !sad, jump: J('a') + tj, close: hg }); P('b', bx, { walk: t < 4 || (t > 8 && !hg), smile: !sad, jump: J('b') + tj, close: hg }); if (hg) hug(153, 167);
+      if (rain > 0) { ctx.globalAlpha = rain * .8; for (let i = 0; i < 90; i++) rect((rnd(i) * W + t * 20) % W, (rnd(i + 7) * H + t * 200 * (.7 + rnd(i + 3) * .6)) % H, 1, 4, '#6f86c0'); ctx.globalAlpha = 1; }
+    } },
+  { title: 'Capítulo 6\nNuestro año', hr: () => 1.2,
+    lines: [['n', 'Bajo un cielo lleno de estrellas…'], ['a', '¿Sabes qué? Volvería a elegirte mil veces.'], ['b', 'Y yo a ti, {A}. Siempre a ti.'], ['n', 'Este ha sido nuestro año.']],
+    draw() {
+      sky('#262a66', '#7a68b0', 130); for (let i = 0; i < 70; i++) star(Math.floor(rnd(i) * W), Math.floor(rnd(i + 99) * 110));
+      disc(255, 38, 15, '#fff4c9'); disc(261, 33, 13, mix('#262a66', '#7a68b0', .3));
+      const q = t % 7; if (q < 1) { rect(W - q * 240, 8 + q * 90, 8, 1, '#fff'); rect(W - q * 240 + 8, 8 + q * 90, 3, 2, '#fff8c8'); }
+      hills('#4a437f', 118, 8, .025); hills('#3a3772', 130, 5, .04, 30); [40, 80, 270, 300].forEach(x => tree(x, 118, '#3f5a8a')); ground('#34406f', '#2d3764');
+      for (let i = 0; i < 6; i++) { const fx = 30 + rnd(i + 3) * 260, fy = 120 + rnd(i + 8) * 40 + Math.sin(t + i) * 4; if (Math.sin(t * 2 + i) > -.3) rect(fx, fy, 2, 2, '#ffe9a0'); }
+      P('a', 150, { close: true }); P('b', 164, { close: true }); hug(150, 164);
+    } }
+];
+
+/* ---------- Partículas ---------- */
+function heart(x, y, big) { parts.push({ x, y, vx: (Math.random() - .5) * 10, vy: -(10 + Math.random() * 14), l: 0, life: 2.5 + Math.random() * 1.5, s: big ? 2 : 1, c: ['#ff7aa2', '#ff9fbe', '#ffb3c8', '#f25f8c'][Math.random() * 4 | 0] }); }
+
+/* ---------- Diálogos ---------- */
+const fill = s => s.replace(/{A}/g, names.a).replace(/{B}/g, names.b);
+function setLine() {
+  const [w, s] = S[sc].lines[li]; text = fill(s); typed = 0; wait = 0;
+  $('who').textContent = w === 'a' ? names.a : w === 'b' ? names.b : ''; $('say').textContent = '';
+}
+const isLast = () => li >= S[sc].lines.length - 1;
+function advance() { if (!isLast()) { li++; setLine(); } }
+$('dialog').addEventListener('click', e => { if (e.target.id === 'next') return; if (typed < text.length) typed = text.length; else advance(); });
+$('next').addEventListener('click', () => sc < S.length - 1 ? go(sc + 1) : openLetter());
+
+/* ---------- Flujo ---------- */
+function loadScene(i) {
+  sc = i; t = 0; parts = []; li = 0; delay = 1.8; text = ''; $('say').textContent = ''; $('who').textContent = ''; $('next').hidden = true;
+  $('next').textContent = i === S.length - 1 ? 'Abrir carta 💌' : 'Continuar ▶';
+  const c = $('chapter'); c.style.whiteSpace = 'pre-line'; c.textContent = S[i].title; c.classList.add('show'); setTimeout(() => c.classList.remove('show'), 1800);
+  setLine();
+}
+function go(i) { $('fade').classList.add('on'); setTimeout(() => { loadScene(i); $('fade').classList.remove('on'); }, 800); }
+function openLetter() {
+  $('lTo').textContent = 'Para ' + names.b + ':'; $('lMsg').textContent = dedic || 'Gracias por ser mi lugar favorito en el mundo.';
+  $('lQuote').textContent = '“Pudimos tomar muchos caminos, pero sin duda estamos en el más hermoso de todos, gracias por hacer mi año tan especial.”';
+  $('lSign').textContent = 'Con amor, ' + names.a + ' ❤️'; $('letter').hidden = false; $('dialog').hidden = true; letterOpen = true;
+}
+$('play').addEventListener('click', () => {
+  names.a = NOMBRE_EL; names.b = NOMBRE_ELLA; dedic = DEDICATORIA;
+  const m = $('music'); m.volume = .6; m.currentTime = 0; m.play().catch(() => {});
+  $('start').hidden = true; $('gameScreen').hidden = false; $('dialog').hidden = false; $('letter').hidden = true; letterOpen = false; running = true; loadScene(0);
+});
+  $('again').addEventListener('click', () => { $('music').pause(); running = false; letterOpen = false; $('letter').hidden = true; $('gameScreen').hidden = true; $('start').hidden = false; });
+  $('mute').addEventListener('click', () => { const m = $('music'); m.muted = !m.muted; $('mute').textContent = m.muted ? '🔇' : '🔊'; });
+  /* Interacción: toca la escena para lanzar corazones o hacer saltar a los personajes */
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  for (let i = 0; i < 4; i++) heart(x, y);
+  ['a', 'b'].forEach(k => { if (Math.abs(x - pos[k]) < 12 && y > 128 && y < 164) { jmp[k] = .5; for (let i = 0; i < 3; i++) heart(pos[k], 130, true); } });
+});
+
+/* ---------- Portada animada ---------- */
+const ctxS = $('cvStart').getContext('2d'); $('couple').textContent = NOMBRE_EL + ' ❤ ' + NOMBRE_ELLA;
+function drawPreview() {
+  if ($('start').hidden) return; ctx = ctxS; ctx.imageSmoothingEnabled = false; t = performance.now() / 1000;
+  sky('#ffc9d9', '#ffe9c9', 110); disc(160, 70, 22, '#fff0b8'); cloud((t * 5) % 380 - 40, 14, '#fff3f6');
+  hills('#d9c6e8', 80, 6, .025); hills('#bfdca7', 92, 4, .04, 20); rect(0, 96, W, 14, '#a8d98f');
+  [30, 280].forEach(x => tree(x, 76)); [60, 110, 215, 260].forEach((x, i) => flower(x, 92, ['#ff9fbe', '#fff', '#ffd27f', '#c9a8ff'][i]));
+  person(144, 104, { kind: 'a', face: 1, jump: Math.max(0, Math.sin(t * 3)) * 3 }); person(176, 104, { kind: 'b', face: -1, jump: Math.max(0, Math.sin(t * 3 + 1.5)) * 3 });
+  for (let i = 0; i < 4; i++) { ctx.globalAlpha = .9; bmp(HEART, Math.round(152 + i * 5 + Math.sin(t * 2 + i) * 6), Math.round(66 - ((t * 12 + i * 11) % 44)), ['#ff7aa2', '#ff9fbe', '#f25f8c', '#ffb3c8'][i]); }
+  ctx.globalAlpha = 1; ctx = ctx1;
+}
+/* ---------- Bucle principal ---------- */
+function update(dt) {
+  t += dt; jmp.a = Math.max(0, jmp.a - dt); jmp.b = Math.max(0, jmp.b - dt);
+  const rate = letterOpen ? 5 : S[sc].hr(); if (Math.random() < rate * dt) heart(letterOpen ? Math.random() * W : (pos.a + pos.b) / 2 + (Math.random() - .5) * 30, letterOpen ? H : 128);
+  parts.forEach(p => { p.l += dt; p.x += p.vx * dt; p.y += p.vy * dt; }); parts = parts.filter(p => p.l < p.life);
+  if (delay > 0) { delay -= dt; return; }
+  if (typed < text.length) { typed += dt * 30; $('say').textContent = text.slice(0, Math.floor(typed)); }
+  else if (!isLast()) { wait += dt; if (wait > 2.4) advance(); }
+  else if ($('next').hidden) $('next').hidden = false;
+}
+function draw() {
+  ctx.globalAlpha = 1; S[sc].draw(); ctx.globalAlpha = 1;
+  parts.forEach(p => { ctx.globalAlpha = Math.min(1, (p.life - p.l) * 1.2); bmp(HEART, Math.round(p.x + Math.sin(p.l * 3) * 3), Math.round(p.y), p.c, p.s); }); ctx.globalAlpha = 1;
+}
+function loop(ts) { const dt = Math.min((ts - last) / 1000 || 0, .05); last = ts; if (running) { update(dt); draw(); } else drawPreview(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
